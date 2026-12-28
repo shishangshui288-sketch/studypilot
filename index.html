@@ -4,16 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StudyPilot | Study Assistant &amp; 2-Minute Timer for University Students</title>
-<meta name="description" content="StudyPilot is building an AI study assistant for university students. Try the browser tool to break down tasks, start with a 2-minute timer and track progress.">
+<meta name="description" content="StudyPilot helps university students break an assignment into a small first step, try a 2-minute timer and track progress. Free in your browser, no account needed.">
 <link rel="canonical" href="https://trystudypilot.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="StudyPilot">
+<meta property="og:url" content="https://trystudypilot.com/">
+<meta property="og:title" content="StudyPilot | Start studying in 2 minutes">
+<meta property="og:description" content="Find one small first step, try it for two minutes and keep a private record of your progress in your browser.">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
+  "@id": "https://trystudypilot.com/#organization",
   "name": "StudyPilot",
   "url": "https://trystudypilot.com/",
   "email": "hello@trystudypilot.com",
   "foundingDate": "2026"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "StudyPilot",
+  "url": "https://trystudypilot.com/",
+  "publisher": {"@id": "https://trystudypilot.com/#organization"},
+  "applicationCategory": "EducationalApplication",
+  "browserRequirements": "JavaScript enabled",
+  "isAccessibleForFree": true,
+  "featureList": ["Editable first steps", "Two-minute timer", "Saved to-dos", "Study progress log", "Optional timer chime"]
 }
 </script>
 <meta name="theme-color" content="#c6e5ff">
@@ -38,12 +57,17 @@
  <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15m-9 5v5m4-5v5"/></symbol>
 </defs>
 </svg>
-<header>
+<header class="site-header">
  <div class="brand"><svg viewBox="0 0 44 44" aria-hidden="true"><path fill="#1d5dec" d="M1 16Q0 15 2 14L42 2 29 41q-.4 1-1.6 0L16 27 38 6 12 23Z"/><path fill="#133e9b" d="M12 23 42 2 16 27 13 37Z"/><path fill="#669eff" d="m13 37 3-10 4 5Z"/><path fill="#4085ff" d="M1 16Q0 15 2 14L42 2 12 23Z"/></svg>StudyPilot</div>
- <nav class="sections" aria-label="Main">
+ <button class="glass round" type="button" id="menuButton" aria-expanded="false" aria-controls="sections" aria-label="Site menu" hidden>
+  <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+ </button>
+ <nav class="sections" id="sections" aria-label="Main">
   <a href="#how">How it works</a>
   <a href="#about">About</a>
-  <a href="privacy.html">Privacy</a>
+  <a href="#updates">Updates</a>
+  <a href="#roadmap">Roadmap</a>
+  <a href="#faq">FAQ</a>
  </nav>
  <nav aria-label="Tools">
   <button class="glass round" id="audio" aria-label="Timer sound" aria-pressed="false" title="Timer sound off"><svg class="i"><use href="#mute"/></svg></button>
@@ -71,7 +95,8 @@
   <h1><span id="titleA" style="color:inherit">Start in</span> <span><span id="titleB">2 minutes.</span><svg class="swoosh" viewBox="0 0 360 16" preserveAspectRatio="none" aria-hidden="true"><path fill="#307afa" d="M2 12Q92 -5 240 3Q310 6 358 13Q360 15 354 15Q187 1 6 16Q-2 16 2 12"/></svg></span></h1>
   <p>StudyPilot helps university students turn an overwhelming assignment into one small first step.</p>
  </div>
- <div class="card">
+ <noscript><p class="card">Turn on JavaScript to use the study timer and save tasks. You can still read <a href="#how">how StudyPilot works</a> and the <a href="#faq">FAQ</a>.</p></noscript>
+ <div class="card study-tool">
   <ol class="progress" aria-label="Progress"><li aria-current="step"><b>1</b>Task</li><li><b>2</b>First step</li><li><b>3</b>Timer</li></ol>
   <form id="entry">
    <div class="between task-row">
@@ -138,7 +163,7 @@
 <section id="how" aria-labelledby="howTitle">
  <p class="eyebrow">How it works</p>
  <h2 id="howTitle">A smaller way to start studying</h2>
- <p class="intro">When “write my history essay” feels like too much, try “type a working title.” StudyPilot is a study assistant that helps you find a step you can take right now.</p>
+ <p class="intro">When “write my history essay” feels like too much, try “type a working title.” StudyPilot is free to use in your browser. No account needed.</p>
  <div class="features">
   <div>
    <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -184,16 +209,87 @@
    <h2 id="aboutTitle">Why we built StudyPilot</h2>
    <p>Sometimes you know exactly what’s due, but getting started takes more energy than the work itself.</p>
    <p>StudyPilot is a self-funded, one-person startup founded in 2026. We’re building an AI study assistant for university students. The current web app uses built-in rules to suggest first steps directly in your browser.</p>
-   <p>Our next goal is to help people beyond the classroom protect their attention and focus on one task at a time without draining their energy.</p>
+   <p>We want to help people focus on one task at a time without spending all their energy deciding where to begin.</p>
    <a class="contact" href="mailto:hello@trystudypilot.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>hello@trystudypilot.com</a>
   </div>
   <img src="assets/study.svg" width="420" height="330" alt="" loading="lazy">
  </div>
 </section>
+<div class="product-news">
+ <section id="updates" aria-labelledby="updatesTitle">
+  <p class="eyebrow">Changelog</p>
+  <h2 id="updatesTitle">Product updates</h2>
+  <ol class="timeline">
+   <li>
+    <time datetime="2026-12-28">December 28, 2026</time>
+    <h3>Save a task for later</h3>
+    <p>Keep a to-do in your browser and pick it up under “To start later.” Once you confirm the first step, it moves to your flight log. The new <a href="privacy.html">privacy page</a> explains how to delete your entries.</p>
+   </li>
+   <li>
+    <time datetime="2026-12-22">December 22, 2026</time>
+    <h3>A new home for StudyPilot</h3>
+    <p>We set up trystudypilot.com as the web address for the study tool.</p>
+   </li>
+   <li>
+    <time datetime="2026-12-13">December 13, 2026</time>
+    <h3>First public version</h3>
+    <p>We released editable first steps, a two-minute timer with an optional chime, and a flight log for the steps you finish.</p>
+   </li>
+  </ol>
+ </section>
+ <section id="roadmap" aria-labelledby="roadmapTitle">
+  <p class="eyebrow">Roadmap</p>
+  <h2 id="roadmapTitle">What we’re exploring</h2>
+  <p>These ideas are still under consideration. We haven’t set release dates.</p>
+  <h3>First steps tailored to your assignment</h3>
+  <p>We want to explore how AI could use the details of an assignment to suggest a more specific action. For a comparison essay, that might mean naming one difference between the two texts.</p>
+  <h3>Focus beyond the classroom</h3>
+  <p>We’d like to help people return to work after an interruption. For someone reopening a project, a two-minute start could mean writing down one question that still needs an answer.</p>
+  <a class="text-action" href="mailto:hello@trystudypilot.com?subject=StudyPilot%20feature%20idea">Suggest an idea <svg class="i" aria-hidden="true"><use href="#right"/></svg></a>
+ </section>
+</div>
+<section id="faq" aria-labelledby="faqTitle">
+ <div class="faq-inner">
+  <div class="faq-heading">
+   <p class="eyebrow">FAQ</p>
+   <h2 id="faqTitle">Common questions</h2>
+   <p>Need help or found a bug?</p>
+   <a class="contact" href="mailto:hello@trystudypilot.com">hello@trystudypilot.com</a>
+  </div>
+  <div class="questions">
+   <details open>
+    <summary>How much does StudyPilot cost?</summary>
+    <p>The current web app is free. You can use every feature without signing up, installing an app or entering payment details.</p>
+   </details>
+   <details>
+    <summary>Does StudyPilot use AI to read my tasks?</summary>
+    <p>No. The current version matches words in your task to built-in suggestions in your browser. Your task text stays there. AI suggestions are on our <a href="#roadmap">roadmap</a>.</p>
+   </details>
+   <details>
+    <summary>What if the first step still feels too big?</summary>
+    <p>Choose “Make it smaller” or type your own step. For example, if reading a chapter feels like too much, start by opening the book to the right page.</p>
+   </details>
+   <details>
+    <summary>What happens when the timer ends?</summary>
+    <p>You’ll see a prompt in the tab and hear a chime if sound is on. Only “I did it” records your first step. You can finish early, try again or stop without logging.</p>
+   </details>
+   <details>
+    <summary>How do I come back to a task?</summary>
+    <p>Enter a task and select “Save for later.” In the same browser profile, open “To start later” below the task form and choose the task. To review completed steps, open “Flight log.”</p>
+   </details>
+   <details>
+    <summary>Can I see my progress on another device?</summary>
+    <p>No. Your to-dos and flight log stay in the browser profile where you saved them. Clearing site data removes them. On a shared computer, <a href="privacy.html">delete your entries</a> before you leave.</p>
+   </details>
+  </div>
+ </div>
+</section>
 <footer>
  <span>StudyPilot © 2026</span>
+ <a href="#start">Back to top ↑</a>
  <a href="mailto:hello@trystudypilot.com">hello@trystudypilot.com</a>
  <a href="privacy.html">Privacy</a>
+ <a href="terms.html">Terms of use</a>
 </footer>
 <dialog id="log" aria-labelledby="logTitle">
  <div class="between"><h2 id="logTitle">Flight log</h2><button class="close" aria-label="Close flight log"><svg class="i"><use href="#x"/></svg></button></div>
@@ -209,6 +305,25 @@
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
+const menuButton = $('menuButton');
+const sections = $('sections');
+menuButton.hidden = false;
+function setMenu(open) {
+  menuButton.setAttribute('aria-expanded',String(open));
+}
+menuButton.onclick = () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true');
+function dismissMenu(event) {
+  if (!menuButton.contains(event.target) && !sections.contains(event.target)) setMenu(false);
+}
+sections.addEventListener('click',() => setMenu(false));
+document.addEventListener('click',dismissMenu);
+document.addEventListener('focusin',dismissMenu);
+document.addEventListener('keydown',event => {
+  if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+    setMenu(false);
+    menuButton.focus();
+  }
+});
 const task = $('task'), step = $('step');
 const originalTitle = document.title;
 const screens = ['entry','prep','timer','saved'];

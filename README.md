@@ -2,7 +2,9 @@
 
 StudyPilot helps you start a study task you’ve been putting off by turning it into one small step you can take in two minutes.
 
-**[Open StudyPilot](https://trystudypilot.com/)** · [Privacy](https://trystudypilot.com/privacy.html) · [Contact](mailto:hello@trystudypilot.com)
+**[Open StudyPilot](https://trystudypilot.com/)** · [Product updates](https://trystudypilot.com/#updates) · [Roadmap](https://trystudypilot.com/#roadmap) · [FAQ](https://trystudypilot.com/#faq)
+
+The current web app is free to use without an account. It suggests first steps using built-in rules. The roadmap describes ideas under consideration, including AI suggestions.
 
 ## How it works
 
@@ -13,7 +15,9 @@ StudyPilot helps you start a study task you’ve been putting off by turning it 
 
 ## Privacy
 
-StudyPilot suggests steps using rules that run in your browser. Saved to-dos and confirmed starts stay in local storage. Confirming a first step removes the matching to-do and records your task, step, completion time and record ID. You can remove individual entries from **To start later** and **Flight log**.
+Saved to-dos and confirmed starts stay in local storage. Confirming a first step removes the matching to-do and records your task, step, completion time and record ID. You can remove individual entries from **To start later** and **Flight log**.
+
+[Privacy](https://trystudypilot.com/privacy.html) · [Terms of use](https://trystudypilot.com/terms.html) · [Contact](mailto:hello@trystudypilot.com)
 
 ## Site
 
