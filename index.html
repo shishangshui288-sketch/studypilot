@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>StudyPilot | Study Assistant &amp; 2-Minute Timer for University Students</title>
-<meta name="description" content="StudyPilot helps university students break an assignment into a small first step, try a 2-minute timer and track progress. Free in your browser, no account needed.">
+<meta name="description" content="StudyPilot helps students break down assignments, focus for two minutes and save the next step for later. Track progress in your browser without an account.">
 <link rel="canonical" href="https://trystudypilot.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="StudyPilot">
@@ -32,7 +32,7 @@
   "applicationCategory": "EducationalApplication",
   "browserRequirements": "JavaScript enabled",
   "isAccessibleForFree": true,
-  "featureList": ["Editable first steps", "Two-minute timer", "Saved to-dos", "Study progress log", "Optional timer chime"]
+  "featureList": ["Editable first steps", "Two-minute timer", "Saved to-dos", "Next steps and local suggestions", "Study progress log", "Optional timer chime"]
 }
 </script>
 <meta name="theme-color" content="#c6e5ff">
@@ -44,6 +44,8 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
 <defs>
  <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+ <symbol id="bookmark" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></symbol>
+ <symbol id="bulb" viewBox="0 0 24 24"><path d="M9 17c0-3-4-4-4-9a7 7 0 0 1 14 0c0 5-4 6-4 9H9Zm1 4h4M9 8q0-2 2-3"/></symbol>
  <symbol id="pen" viewBox="0 0 24 24"><path d="m4 15 12-12q1.5-1.5 3 0l2 2q1.5 1.5 0 3L9 20l-6 1zM14 5l5 5M4 15l5 5"/></symbol>
  <symbol id="calc" viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 7h8M8 12h.1m3.9 0h.1m3.9 0h.1M8 16.5h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.4"/></symbol>
  <symbol id="right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -97,11 +99,15 @@
  </div>
  <noscript><p class="card">Turn on JavaScript to use the study timer and save tasks. You can still read <a href="#how">how StudyPilot works</a> and the <a href="#faq">FAQ</a>.</p></noscript>
  <div class="card study-tool">
-  <ol class="progress" aria-label="Progress"><li aria-current="step"><b>1</b>Task</li><li><b>2</b>First step</li><li><b>3</b>Timer</li></ol>
+  <ol class="progress" aria-label="Progress"><li aria-current="step"><b>1</b>Task</li><li><b>2</b><span id="stepPhase">First step</span></li><li><b>3</b>Timer</li></ol>
   <form id="entry">
+   <section id="nextUp" aria-labelledby="nextTitle" hidden>
+    <h2 id="nextTitle"><svg class="i" aria-hidden="true"><use href="#bookmark"/></svg>Pick up where you left off</h2>
+    <ul id="nextSteps"></ul>
+   </section>
    <div class="between task-row">
     <label for="task">What’s on your list?</label>
-    <button type="button" class="link" id="saveLater"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg>Save for later</button>
+    <button type="button" class="link" id="saveLater"><svg class="i" aria-hidden="true"><use href="#bookmark"/></svg>Save for later</button>
    </div>
    <div class="field">
     <textarea rows="3" id="task" maxlength="240" placeholder="e.g. Finish my history essay" aria-describedby="taskError"></textarea>
@@ -121,7 +127,7 @@
    <p role="status" class="sub" id="todoStatus"></p>
   </form>
   <form id="prep" hidden>
-   <label for="step" tabindex="-1">Your 2-minute first step</label>
+   <label for="step" id="stepTitle" tabindex="-1">Your 2-minute first step</label>
    <p class="sub" id="context"></p>
    <div class="field">
     <textarea rows="3" id="step" maxlength="300" aria-describedby="stepError editHint"></textarea>
@@ -132,6 +138,7 @@
     <button type="button" class="link" id="smaller"><svg class="i" viewBox="0 0 24 24"><path d="M4 10h6V4m10 10h-6v6M4 4l6 6m10 10-6-6"/></svg><span>Make it smaller</span></button>
    </div>
    <button class="primary"><svg class="i"><use href="#play"/></svg>Start 2-minute timer</button>
+   <button type="button" class="link" id="saveStep"><svg class="i" aria-hidden="true"><use href="#bookmark"/></svg><span>Save this step for later</span></button>
   </form>
   <section class="center" id="timer" hidden>
    <h2 id="focusStep" tabindex="-1"></h2>
@@ -140,7 +147,7 @@
     <div role="timer" id="time">2:00</div>
     <div id="status" role="status"></div>
    </div>
-   <p id="endText" class="sub" hidden>Did you finish your first step? You can stop here.</p>
+   <p id="endText" class="sub" hidden>Did you finish this step? You can stop here.</p>
    <div class="row">
     <button id="pause" class="secondary"><svg class="i"><use href="#bars"/></svg><span>Pause</span></button>
     <button id="finish" class="primary"><svg class="i"><use href="#tick"/></svg>I did it</button>
@@ -148,14 +155,27 @@
    <button class="link" id="discard">Stop without logging</button>
   </section>
   <section class="center" id="saved" hidden>
-   <div class="badge"><svg class="i"><use href="#tick"/></svg></div>
-   <h2 tabindex="-1">You started!</h2>
+   <h2 tabindex="-1"><svg class="i" aria-hidden="true"><use href="#tick"/></svg>Step complete</h2>
    <p id="savedStep"></p>
-   <p class="sub">Your start is in the flight log. Keep going only if you want to.</p>
-   <div class="row"><button class="secondary" id="viewLog">View flight log</button><button class="primary" id="fresh">New task <svg class="i"><use href="#right"/></svg></button></div>
+   <button class="link" id="viewLog">View flight log <svg class="i" aria-hidden="true"><use href="#right"/></svg></button>
+   <form id="nextForm">
+    <div class="between">
+     <label for="nextStep">Next time</label>
+     <button type="button" class="link" id="suggestNext"><svg class="i" aria-hidden="true"><use href="#bulb"/></svg><span>Suggest a step</span></button>
+    </div>
+    <p class="sub" id="nextHint">Leave yourself one small step for later, if you like.</p>
+    <div class="field">
+     <textarea rows="2" id="nextStep" maxlength="300" aria-describedby="nextHint nextStepError" placeholder="Where would you like to pick up?"></textarea>
+     <div class="meta"><span class="error" role="alert" id="nextStepError"></span><span id="nextLength">0 / 300</span></div>
+    </div>
+    <div class="row">
+     <button type="button" class="secondary" id="fresh">New task</button>
+     <button class="primary"><svg class="i" aria-hidden="true"><use href="#bookmark"/></svg>Save next step</button>
+    </div>
+   </form>
   </section>
  </div>
- <p class="note"><svg class="i"><use href="#lock"/></svg><span id="privacy">Your to-dos and flight log stay in this browser.</span></p>
+ <p class="note"><svg class="i"><use href="#lock"/></svg><span id="privacy">Your tasks and steps stay in this browser.</span></p>
 </div>
 </main>
 <a class="explore" href="#how">How it works <svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></a>
@@ -188,7 +208,7 @@
     <path d="m15 20 2 2 4-5m-6 14 2 2 4-5m5-8h7m-7 11h7"/>
    </svg>
    <h3>Track your progress</h3>
-   <p>Save to-dos for later. Select “I did it” to record a completed first step in your flight log.</p>
+   <p>Save to-dos for later. Select “I did it” to record each step you finish in your flight log.</p>
   </div>
   <div>
    <svg viewBox="0 0 48 48" aria-hidden="true">
@@ -200,6 +220,21 @@
    <p>When time is up, an on-screen prompt reminds you it’s okay to stop. Turn on a soft chime if you like.</p>
   </div>
  </div>
+ <section class="next-example" id="next-steps" aria-labelledby="exampleTitle">
+  <div>
+   <p class="eyebrow">Next steps</p>
+   <h3 id="exampleTitle">Make it easier to come back</h3>
+   <p>Before you close the tab, save one thing to do next. When you return, your exact step will be waiting for you in this browser.</p>
+  </div>
+  <div class="example-note">
+   <div class="between">
+    <span class="sample-task" id="sampleTask">Write my history essay</span>
+    <svg class="i" aria-hidden="true"><use href="#bookmark"/></svg>
+   </div>
+   <p id="sampleStep">Find one quote for my opening paragraph.</p>
+   <button type="button" class="link" id="tryNext" hidden><span>Try this example</span><svg class="i" aria-hidden="true"><use href="#right"/></svg></button>
+  </div>
+ </section>
 </section>
 
 <section id="about" aria-labelledby="aboutTitle">
@@ -208,7 +243,7 @@
    <p class="eyebrow">About StudyPilot</p>
    <h2 id="aboutTitle">Why we built StudyPilot</h2>
    <p>Sometimes you know exactly what’s due, but getting started takes more energy than the work itself.</p>
-   <p>StudyPilot is a self-funded, one-person startup founded in 2026. We’re building an AI study assistant for university students. The current web app uses built-in rules to suggest first steps directly in your browser.</p>
+   <p>StudyPilot is a self-funded, one-person startup founded in 2026. We’re building an AI study assistant for university students. The current web app uses built-in rules to suggest steps directly in your browser.</p>
    <p>We want to help people focus on one task at a time without spending all their energy deciding where to begin.</p>
    <a class="contact" href="mailto:hello@trystudypilot.com"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg>hello@trystudypilot.com</a>
   </div>
@@ -221,9 +256,14 @@
   <h2 id="updatesTitle">Product updates</h2>
   <ol class="timeline">
    <li>
+    <time datetime="2026-12-30">December 30, 2026</time>
+    <h3>Pick up where you left off</h3>
+    <p>Save an edited step before you start or choose a follow-up after a session. <a href="#next-steps">Try an example</a> to see how it works.</p>
+   </li>
+   <li>
     <time datetime="2026-12-28">December 28, 2026</time>
     <h3>Save a task for later</h3>
-    <p>Keep a to-do in your browser and pick it up under “To start later.” Once you confirm the first step, it moves to your flight log. The new <a href="privacy.html">privacy page</a> explains how to delete your entries.</p>
+    <p>We added a to-do list and a <a href="privacy.html">privacy page</a> explaining how to manage your saved entries.</p>
    </li>
    <li>
     <time datetime="2026-12-22">December 22, 2026</time>
@@ -244,7 +284,7 @@
   <h3>First steps tailored to your assignment</h3>
   <p>We want to explore how AI could use the details of an assignment to suggest a more specific action. For a comparison essay, that might mean naming one difference between the two texts.</p>
   <h3>Focus beyond the classroom</h3>
-  <p>We’d like to help people return to work after an interruption. For someone reopening a project, a two-minute start could mean writing down one question that still needs an answer.</p>
+  <p>Now that you can save a next step, we’d like to explore suggestions for returning to work after interruptions, such as picking up a stalled project or preparing for a meeting.</p>
   <a class="text-action" href="mailto:hello@trystudypilot.com?subject=StudyPilot%20feature%20idea">Suggest an idea <svg class="i" aria-hidden="true"><use href="#right"/></svg></a>
  </section>
 </div>
@@ -271,11 +311,15 @@
    </details>
    <details>
     <summary>What happens when the timer ends?</summary>
-    <p>You’ll see a prompt in the tab and hear a chime if sound is on. Only “I did it” records your first step. You can finish early, try again or stop without logging.</p>
+    <p>You’ll see a prompt in the tab and hear a chime if sound is on. Only “I did it” adds a step to your flight log. You can finish early, try again or stop without logging.</p>
    </details>
    <details>
     <summary>How do I come back to a task?</summary>
     <p>Enter a task and select “Save for later.” In the same browser profile, open “To start later” below the task form and choose the task. To review completed steps, open “Flight log.”</p>
+   </details>
+   <details>
+    <summary>Can I save the exact step I want to do next?</summary>
+    <p>Yes. Choose “Save this step for later” before starting the timer, or stop without logging to return to the editor. After “I did it,” you can write a follow-up or select “Suggest a step,” then “Save next step.” Open it under “Pick up where you left off” to review, edit or start a fresh two-minute timer.</p>
    </details>
    <details>
     <summary>Can I see my progress on another device?</summary>
@@ -295,7 +339,7 @@
  <div class="between"><h2 id="logTitle">Flight log</h2><button class="close" aria-label="Close flight log"><svg class="i"><use href="#x"/></svg></button></div>
  <p class="sub" id="logStatus"></p>
  <ul id="entries"></ul>
- <div id="empty" class="center"><svg class="i"><use href="#book"/></svg><p>No completed starts yet.</p><p class="sub">Finish a first step and tap “I did it” to save it here.</p></div>
+ <div id="empty" class="center"><svg class="i"><use href="#book"/></svg><p>No completed steps yet.</p><p class="sub">Finish a step and tap “I did it” to save it here.</p></div>
 </dialog>
 <dialog id="confirm" aria-labelledby="confirmTitle">
  <h2 id="confirmTitle">Remove this start?</h2><p class="sub">This will permanently delete it from your flight log.</p>
@@ -324,10 +368,12 @@ document.addEventListener('keydown',event => {
     menuButton.focus();
   }
 });
-const task = $('task'), step = $('step');
+const task = $('task'), step = $('step'), nextStep = $('nextStep');
 const originalTitle = document.title;
 const screens = ['entry','prep','timer','saved'];
-let screen = 'entry', choices, level, sourceTask = '', action = '';
+let screen = 'entry', choices, level, sourceTask = '', action = '', activeTodo = null;
+let initialStep = '';
+let followUps = [], ideaIndex = -1;
 function icon(name) {
   const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
   const use = document.createElementNS(svg.namespaceURI,'use');
@@ -337,7 +383,7 @@ function icon(name) {
   svg.append(use);
   return svg;
 }
-function show(next) {
+function show(next, focus) {
   screen = next;
   document.body.dataset.screen = next;
   const titles = {timer:['Just','this step.'],saved:['Nice','work.']};
@@ -352,7 +398,8 @@ function show(next) {
     else li.removeAttribute('aria-current');
     li.firstElementChild.replaceChildren(i < index ? icon('tick') : String(i+1));
   });
-  const target = next === 'entry' ? task : $(next).querySelector('[tabindex]');
+  $('tryNext').querySelector('span').textContent = next === 'entry' ? 'Try this example' : 'Back to my session';
+  const target = focus || (next === 'entry' ? task : $(next).querySelector('[tabindex]'));
   target.focus({preventScroll:true});
   const card = document.querySelector('.card');
   const rect = card.getBoundingClientRect();
@@ -408,23 +455,49 @@ const rules = [
   [/\b(work ?out|gym|exercise|run\w*|jog\w*|walk)\b|锻炼|运动|跑步/,'move'],
   [/\b(call\w*|phone|appointment)\b|电话|预约/,'call']
 ];
-function suggestions(text) {
+function taskType(text) {
   const match = rules.find(([re]) => re.test(text.toLowerCase()));
-  return ideas[match ? match[1] : 'other'];
+  return match ? match[1] : 'other';
+}
+// Offer a short continuation in the same category, skipping steps already logged.
+const continuations = {
+  read:['Underline one sentence that answers your question.','Write a one-line summary of the last paragraph you read.'],
+  write:['Find one quote for my opening paragraph.','Write a sentence explaining how the evidence supports your point.'],
+  math:['Write down one formula that could help.','Substitute the values you know into the first line.'],
+  code:['Write one test case for the function you’re working on.','Run the test and note the actual result.'],
+  debug:['Find the line mentioned in the error message.','Write down the smallest input that triggers the error.'],
+  slides:['Choose one example for the next slide.','Write one sentence you’ll say about that example.'],
+  video:['Pause at the next key idea and describe it in your own words.','Write one question to revisit after the video.'],
+  recall:['Turn one fact you missed into a question.','Close your notes and try answering that question.'],
+  words:['Pick one difficult word and make a flashcard.','Hide the definition and say it from memory.'],
+  research:['Read the abstract of one source and highlight a useful claim.','Save the citation next to the claim.'],
+  plan:['Write down one thing you need for your top priority.','Choose a time to start that task.'],
+  email:['Write one sentence explaining the purpose of your email.','Check the recipient and read your draft once.'],
+  reply:['Add one detail the other person needs.','Read your reply once and check the main point.'],
+  resume:['Add one concrete example to your most recent role.','Read that example aloud and trim one unnecessary word.']
+};
+function nextIdeas() {
+  const kind = taskType(sourceTask);
+  const first = ideas[kind];
+  const position = first.indexOf(action);
+  const used = new Set(entries.filter(item => item?.task === sourceTask).map(item => item.step));
+  const options = continuations[kind] || ['Write down one unfinished part of this task.','Choose one thing you can do for that part in two minutes.'];
+  return [...(position > 0 ? [first[position-1]] : []), ...options].filter(text => !used.has(text));
 }
 function onEdit(field) {
   $(field.id+'Error').textContent = '';
   field.removeAttribute('aria-invalid');
   if (field === task) $('length').textContent = task.value.length+' / 240';
+  if (field === nextStep) $('nextLength').textContent = nextStep.value.length+' / 300';
 }
 function valid(field) {
   if (field.value.trim()) return true;
-  $(field.id+'Error').textContent = field === task ? 'Enter a task or try an example.' : 'Enter a first step.';
+  $(field.id+'Error').textContent = field === task ? 'Enter a task or try an example.' : 'Enter a step to continue.';
   field.setAttribute('aria-invalid','true');
   field.focus();
   return false;
 }
-for (const field of [task,step]) {
+for (const field of [task,step,nextStep]) {
   field.oninput = () => onEdit(field);
   field.onkeydown = event => {
     if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) {
@@ -441,29 +514,65 @@ document.querySelectorAll('.chip').forEach(chip => chip.onclick = () => {
 function setStep() {
   step.value = choices[level];
   onEdit(step);
-  $('smaller').querySelector('span').textContent = level === 2 ? 'Original suggestion' : 'Make it smaller';
+  $('smaller').querySelector('span').textContent = level === choices.length-1
+    ? (initialStep ? 'Restore step' : 'Original suggestion')
+    : (level === 0 && initialStep ? 'Try a suggestion' : 'Make it smaller');
 }
-$('entry').onsubmit = e => {
-  e.preventDefault();
-  if (screen !== 'entry' || !valid(task)) return;
-  if (sourceTask !== task.value.trim()) {
-    sourceTask = task.value.trim();
-    choices = suggestions(sourceTask);
+function prepare(text, example) {
+  readTodos();
+  // An example must never claim a saved task that happens to have the same name.
+  const todo = example ? null : todos.find(item => item.task === text);
+  const custom = example || todo?.step || '';
+  if (sourceTask !== text || initialStep !== custom || activeTodo?.task !== todo?.task) {
+    sourceTask = text;
+    activeTodo = todo;
+    initialStep = custom;
+    const defaults = ideas[taskType(text)];
+    choices = custom ? [custom, ...defaults.filter(option => option !== custom)] : defaults;
     level = 0;
     setStep();
+    $('stepTitle').textContent = custom ? 'Your next step' : 'Your 2-minute first step';
+    $('stepPhase').textContent = custom ? 'Next step' : 'First step';
+    $('saveStep').querySelector('span').textContent = todo?.step ? 'Update saved step' : 'Save this step for later';
   }
   $('context').textContent = sourceTask;
   $('context').title = sourceTask;
   show('prep');
+}
+$('entry').onsubmit = e => {
+  e.preventDefault();
+  if (screen === 'entry' && valid(task)) prepare(task.value.trim());
+};
+$('tryNext').hidden = false;
+$('tryNext').onclick = () => {
+  if (screen !== 'entry') {
+    document.querySelector('.study-tool').scrollIntoView({block:'center'});
+    return;
+  }
+  const text = $('sampleTask').textContent;
+  if (task.value.trim() && !window.confirm('Replace your current draft with the example?')) return;
+  if (location.hash) history.replaceState(null,'','#start');
+  task.value = text;
+  onEdit(task);
+  prepare(text,$('sampleStep').textContent);
 };
 $('back').onclick = () => show('entry');
 $('smaller').onclick = () => {
+  if (step.value.trim() && step.value !== choices[level] &&
+      !window.confirm('Replace your edits with another step?')) return;
   level = (level+1)%choices.length;
   setStep();
 };
-$('fresh').onclick = () => {
-  task.value = sourceTask = step.value = action = '';
+function resetTask() {
+  task.value = sourceTask = initialStep = step.value = nextStep.value = action = '';
+  activeTodo = null;
+  $('stepPhase').textContent = 'First step';
   onEdit(task);
+  onEdit(nextStep);
+}
+$('fresh').onclick = () => {
+  if (nextStep.value.trim() && !window.confirm('Discard this unsaved next step and start a new task?')) return;
+  resetTask();
   show('entry');
 };
 
@@ -594,7 +703,7 @@ function renderLog() {
   $('empty').hidden = validEntries.length > 0;
   $('logStatus').textContent = temporary
     ? 'Storage unavailable. Changes last only until you reload.'
-    : 'Your confirmed first steps, saved in this browser.';
+    : 'Your completed steps, saved in this browser.';
   if (temporary) $('privacy').textContent = 'Storage unavailable. Changes last only in this tab.';
   $('entries').replaceChildren();
   if (!$('log').open) return;
@@ -651,21 +760,40 @@ function readTodos() {
   try {
     const list = JSON.parse(localStorage.getItem(todoKey) ?? '[]');
     if (!Array.isArray(list)) throw new Error('Unrecognized to-do list');
-    todos = list.filter(text => typeof text === 'string' && text.trim());
+    // Older versions stored just the task string. Keep reading and writing that
+    // format for ordinary to-dos and attach a step only on explicit save.
+    todos = list.map(item => typeof item === 'string' ? {task:item} : item)
+      .filter(item => typeof item?.task === 'string' && item.task.trim() &&
+        (item.step === undefined || (typeof item.step === 'string' && item.step.trim())));
   } catch {
     volatileTodos = true;
   }
 }
 function renderTodos() {
-  $('pending').hidden = !todos.length;
-  $('todoCount').textContent = todos.length;
+  const pending = todos.filter(item => !item.step).length;
+  $('pending').hidden = !pending;
+  $('todoCount').textContent = pending;
+  $('nextUp').hidden = todos.length === pending;
+  $('nextSteps').replaceChildren();
   $('todos').replaceChildren();
   if (volatileTodos) $('privacy').textContent = 'To-do storage unavailable. Changes last until reload.';
-  for (const text of todos) {
+  for (const item of todos) {
+    const text = item.task;
     const li = document.createElement('li');
     const start = document.createElement('button');
     start.type = 'button';
-    start.append(text,icon('right'));
+    if (item.step) {
+      const copy = document.createElement('span');
+      const label = document.createElement('small');
+      label.textContent = text;
+      const note = document.createElement('strong');
+      note.textContent = item.step;
+      copy.append(label,note);
+      const resume = document.createElement('span');
+      resume.className = 'resume';
+      resume.append('Resume',icon('right'));
+      start.append(copy,resume);
+    } else start.append(text,icon('right'));
     start.onclick = () => {
       if (task.value.trim() && task.value.trim() !== text &&
           !window.confirm('Replace the task in the input with this saved task?')) return;
@@ -676,43 +804,77 @@ function renderTodos() {
     const remove = document.createElement('button');
     remove.type = 'button';
     remove.className = 'close';
-    remove.setAttribute('aria-label','Remove to-do: '+text);
+    remove.setAttribute('aria-label',(item.step ? 'Remove saved step: ' : 'Remove to-do: ')+text);
     remove.append(icon('trash'));
     remove.onclick = () => {
-      if (!window.confirm('Remove this to-do?')) return;
-      removeTodo(text);
-      $('todoStatus').textContent = 'To-do removed.';
-      if (!todos.length) task.focus();
-      else $('pending').querySelector('summary').focus();
+      if (!window.confirm(item.step ? 'Remove this saved step? Your flight log will stay the same.' : 'Remove this to-do?')) return;
+      removeTodo(item);
+      $('todoStatus').textContent = item.step ? 'Saved step removed.' : 'To-do removed.';
+      const target = item.step ? $('nextSteps').querySelector('button') :
+        (!$('pending').hidden && $('pending').querySelector('summary'));
+      (target || task).focus();
     };
     li.append(start,remove);
-    $('todos').append(li);
+    $(item.step ? 'nextSteps' : 'todos').append(li);
   }
 }
 function writeTodos() {
   if (!volatileTodos) {
-    try { localStorage.setItem(todoKey,JSON.stringify(todos)); }
+    try { localStorage.setItem(todoKey,JSON.stringify(todos.map(item => item.step ? item : item.task))); }
     catch { volatileTodos = true; }
   }
   renderTodos();
 }
-function removeTodo(text) {
+function removeTodo(item) {
+  if (!item) return;
   readTodos();
-  if (!todos.includes(text)) return;
-  todos = todos.filter(item => item !== text);
+  // A different tab may have replaced the saved step while the timer was running.
+  const index = todos.findIndex(other => other.task === item.task && other.step === item.step);
+  if (index === -1) return;
+  todos.splice(index,1);
   writeTodos();
 }
+function saveForNextTime(field) {
+  if (!valid(field)) return;
+  const text = field.value.trim();
+  readTodos();
+  const existing = todos.find(item => item.task === sourceTask);
+  if (existing?.step && existing.step !== text && existing.step !== activeTodo?.step &&
+      !window.confirm('This task already has a saved step. Replace it?')) return;
+  todos = todos.filter(item => item.task !== sourceTask);
+  todos.unshift({task:sourceTask,step:text});
+  writeTodos();
+  resetTask();
+  $('todoStatus').textContent = volatileTodos ? 'Step kept in this tab until reload.' : 'Next step saved. Resume when you’re ready.';
+  $('nextSteps').scrollTop = 0;
+  show('entry',$('nextSteps').querySelector('button'));
+}
+$('saveStep').onclick = () => saveForNextTime(step);
+$('nextForm').onsubmit = event => {
+  event.preventDefault();
+  if (screen === 'saved') saveForNextTime(nextStep);
+};
+$('suggestNext').onclick = () => {
+  if (!followUps.length) return;
+  if (nextStep.value.trim() && nextStep.value !== followUps[ideaIndex] &&
+      !window.confirm('Replace your draft with a suggestion?')) return;
+  ideaIndex = (ideaIndex+1)%followUps.length;
+  nextStep.value = followUps[ideaIndex];
+  onEdit(nextStep);
+  $('suggestNext').querySelector('span').textContent = followUps.length > 1 ? 'Another idea' : 'Suggest a step';
+  nextStep.focus();
+};
 $('saveLater').onclick = () => {
   if (!valid(task)) return;
   readTodos();
   const text = task.value.trim();
-  const duplicate = todos.includes(text);
-  if (!duplicate) todos.unshift(text);
+  const duplicate = todos.find(item => item.task === text);
+  if (!duplicate) todos.unshift({task:text});
   writeTodos();
-  $('pending').open = true;
-  task.value = '';
-  onEdit(task);
-  $('todoStatus').textContent = duplicate ? 'Already on your list.' : 'Added to your list. Select a task to start.';
+  $('pending').open = !duplicate?.step;
+  resetTask();
+  $('todoStatus').textContent = duplicate?.step ? 'There’s already a saved step for this task.' :
+    duplicate ? 'Already on your list.' : 'Added to your list. Select a task to start.';
   task.focus();
 };
 task.addEventListener('input',() => $('todoStatus').textContent = '');
@@ -734,8 +896,15 @@ $('finish').onclick = () => {
   readLog();
   entries.push({id:Date.now()+'-'+Math.random(),at:new Date().toISOString(),task:sourceTask,step:action});
   writeLog();
-  if (!temporary) removeTodo(sourceTask);
+  if (!temporary || volatileTodos) removeTodo(activeTodo);
+  activeTodo = null;
   $('savedStep').textContent = action;
+  nextStep.value = '';
+  onEdit(nextStep);
+  followUps = nextIdeas();
+  ideaIndex = -1;
+  $('suggestNext').hidden = !followUps.length;
+  $('suggestNext').querySelector('span').textContent = 'Suggest a step';
   show('saved');
 };
 readLog();

@@ -10,12 +10,13 @@ The current web app is free to use without an account. It suggests first steps u
 
 1. Enter a study task or pick an example. Choose **Save for later** to keep a to-do. Select it under **To start later** when you’re ready.
 2. Select **Shrink my task** to get a two-minute first step. Edit it or choose **Make it smaller** until it feels doable.
-3. Start the timer and focus on that one step. A gentle prompt appears when time is up. You can also turn on a chime.
+3. Start the timer or choose **Save this step for later**. A gentle prompt appears when time is up. You can also turn on a chime.
 4. When you finish the step, select **I did it** to add it to your flight log. You can finish early. Running out of time or stopping the timer never adds an entry.
+5. Write a follow-up or select **Suggest a step**, then **Save next step**. Each task keeps one next step. Choose **Resume** on the home screen to edit it or start a new two-minute timer. [Try an example](https://trystudypilot.com/#next-steps).
 
 ## Privacy
 
-Saved to-dos and confirmed starts stay in local storage. Confirming a first step removes the matching to-do and records your task, step, completion time and record ID. You can remove individual entries from **To start later** and **Flight log**.
+Saved tasks, next steps and completed steps stay in local storage. Suggestions use built-in rules and skip previously logged follow-up text for the same task. Confirming a step removes the matching saved item and records your task, step, completion time and record ID. You can remove individual entries from **Pick up where you left off**, **To start later** and **Flight log**.
 
 [Privacy](https://trystudypilot.com/privacy.html) · [Terms of use](https://trystudypilot.com/terms.html) · [Contact](mailto:hello@trystudypilot.com)
 

@@ -85,11 +85,17 @@ body[data-screen="timer"] .hero,body[data-screen="saved"] .hero{margin-bottom:32
 #pause{width:38%}
 #discard{margin:12px 0 -10px}
 #endText{margin:-6px 0 16px}
-.badge{width:76px;height:76px;border-radius:50%;background:#e5f8f4;color:#008e75;margin:4px auto 18px;display:grid;place-items:center}
-.badge svg{width:38px;height:38px;stroke-width:2.5}
-#saved h2{font-size:32px}
-#savedStep{margin:12px auto 4px;font-size:19px}
-#saved .row{margin-top:26px}
+#saved h2{display:flex;align-items:center;justify-content:center;gap:9px;font-size:25px}
+#saved h2 .i{width:30px;height:30px;padding:6px;stroke-width:3;border-radius:50%;color:#087464;background:#d8f7ed}
+#savedStep{margin:9px auto 0;font-size:17px;line-height:1.45;color:#405c7b}
+#nextForm{margin-top:15px;border-top:1px solid var(--edge);padding-top:18px;text-align:left}
+#nextForm label{font-size:20px}
+#nextForm .field{margin-top:10px}
+#nextForm .row{margin-top:18px}
+#nextForm .primary{flex:1.6}
+#fresh{flex:1}
+#saveStep{margin:10px auto -12px;display:flex}
+#saveStep .i{height:18px;width:18px}
 dialog{border:0;border-radius:24px;padding:26px;width:min(calc(100% - 30px),495px);color:inherit;box-shadow:0 16px 80px #10274933;max-height:85vh;max-height:85dvh}
 dialog::backdrop{background:#0e264a55;backdrop-filter:blur(5px)}
 .close{width:36px;height:36px;border-radius:50%;flex:none}
@@ -221,11 +227,23 @@ a:focus-visible,summary:focus-visible{outline:3px solid #134bad;outline-offset:4
 #pending{margin-top:20px;border-top:1px solid var(--edge)}
 summary{cursor:pointer;font-weight:680;padding:15px 0 5px}
 summary .count{margin-left:5px}
-#todos li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--edge);padding:4px 0}
-#todos button:first-child{justify-content:space-between;text-align:left;overflow-wrap:anywhere;flex:1;font-weight:550;line-height:1.4;padding:9px 0}
-#todos button:first-child:hover,#todos button:first-child .i{color:var(--blue)}
-#todos .close{color:var(--muted)}
+#todos li,#nextSteps li{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--edge);padding:4px 0}
+#todos button:first-child,#nextSteps button:first-child{justify-content:space-between;text-align:left;overflow-wrap:anywhere;flex:1;min-width:0;font-weight:550;line-height:1.4;padding:9px 0}
+#todos button:first-child:hover,#todos button:first-child .i,#nextSteps button:first-child:hover{color:var(--blue)}
+#todos .close,#nextSteps .close{color:var(--muted)}
 #todoStatus:not(:empty){margin-top:12px;font-size:14px}
+#nextUp{background:#f0f6ff;border:1px solid #d2e4ff;border-radius:16px;margin-bottom:20px;padding:15px 17px 4px}
+#nextTitle{display:flex;align-items:center;gap:6px;font-size:15px;letter-spacing:-.01em;color:#1a55c3}
+#nextTitle .i,.example-note .between .i{fill:currentColor;width:17px;height:17px}
+#nextSteps{list-style:none;max-height:200px;overflow:auto;padding:6px;margin:-6px}
+#nextSteps li:last-child{border:none}
+#nextSteps small,#nextSteps strong{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical}
+#nextSteps small{-webkit-line-clamp:1;color:#47617f;font-size:14px;margin-bottom:3px}
+#nextSteps strong{-webkit-line-clamp:2;font-size:17px;font-weight:675;letter-spacing:-.02em}
+#nextSteps .resume{display:flex;align-items:center;gap:6px;font-size:15px;color:#1554cc;font-weight:700}
+#nextSteps .close .i{width:18px}
+.study-tool:has(#nextUp:not([hidden])) #task{height:68px}
+.study-tool:has(#nextUp:not([hidden])) .progress{margin-bottom:20px}
 #how,.about-inner,footer{width:min(1120px,88%);margin:auto}
 #how,.about-inner{padding-block:clamp(60px,7vw,104px)}
 #how{text-align:center}
@@ -237,6 +255,17 @@ summary .count{margin-left:5px}
 .features svg{width:46px;height:46px;stroke:#205ddd;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round;fill:none}
 .features h3{font-size:21px;letter-spacing:-.035em;margin:18px 0 0;line-height:1.25}
 .features p{font-size:16px;margin-top:9px}
+.next-example{
+ margin-top:50px;text-align:left;display:grid;grid-template-columns:1fr .85fr;align-items:center;
+ padding:clamp(28px,4vw,56px);gap:clamp(24px,6vw,86px);border-radius:26px;
+ background:linear-gradient(115deg,#eff6ff,#e4f0ff 72%,#d6e8ff);scroll-margin-top:36px
+}
+.next-example h3{margin:0;font-size:clamp(26px,2.4vw,34px);letter-spacing:-.045em;line-height:1.15;text-wrap:balance}
+.next-example h3+p{color:#425b79;font-size:17px;line-height:1.6;margin-top:13px}
+.example-note{background:white;border-radius:17px;padding:22px 26px 14px;box-shadow:0 9px 25px -12px #21588b36}
+.example-note .between .i{color:var(--blue);width:26px;height:26px;align-self:flex-start;margin-top:-13px}
+.sample-task{color:var(--muted);font-size:15px;font-weight:550}
+.example-note p{font-weight:700;font-size:19px;letter-spacing:-.024em;margin:6px 0;line-height:1.35}
 #about{background:linear-gradient(115deg,#f3f9ff,#e1efff)}
 .about-inner{display:grid;align-items:center;grid-template-columns:1.35fr 1fr;gap:6%}
 .about-inner img{width:100%;height:auto}
@@ -254,6 +283,29 @@ footer span{margin-right:auto}
  .about-inner{grid-template-columns:1.5fr 1fr;gap:3%}
 }
 @media(max-width:760px){
+ .next-example{grid-template-columns:1fr;margin-top:36px;gap:20px;padding:25px 20px;border-radius:21px}
+ .next-example h3+p{font-size:16px}
+ .example-note{padding:18px 18px 12px}
+ .example-note p{font-size:17px}
+ .example-note .between .i{margin-top:-10px}
+ #nextUp{padding:12px 12px 2px;margin-bottom:14px}
+ #nextTitle{font-size:14px}
+ #nextSteps li{gap:4px}
+ #nextSteps button:first-child{display:grid;grid-template-columns:minmax(0,1fr);gap:6px}
+ #nextSteps strong{font-size:16px}
+ #nextSteps small{font-size:13px}
+ #nextSteps .resume{font-size:14px}
+ #nextSteps .resume .i{width:16px;height:16px}
+ #nextSteps .close{align-self:flex-start;margin-top:1px}
+ #nextForm{margin-top:9px;padding-top:12px}
+ #nextForm .row{margin-top:15px}
+ #nextForm .sub{font-size:14px}
+ #nextForm label{font-size:18px}
+ #nextForm button{font-size:14px}
+ #nextForm .primary .i{width:17px;height:17px}
+ #saved h2{font-size:22px}
+ #savedStep{font-size:16px}
+ #saveStep{margin-bottom:-8px}
  .hero p{max-width:460px}
  .explore{margin-bottom:8px;font-size:14px}
  .about-inner{display:flex;flex-direction:column}
@@ -279,6 +331,11 @@ footer span{margin-right:auto}
  footer{gap:14px 24px;padding:24px 0}
 }
 @media(max-width:370px){
+ #nextForm .primary .i,#suggestNext .i{display:none}
+ #nextForm .primary,#nextForm .secondary{padding-inline:6px}
+ #nextForm label{font-size:17px}
+ #nextForm button{font-size:13px}
+ #nextTitle{font-size:13px}
  #saveLater .i{display:none}
  .task-row label{font-size:16px}
  #saveLater{font-size:12px}
